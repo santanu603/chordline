@@ -1,0 +1,1076 @@
+/* ========================================
+   CHORDLINE PUBLIC CONCERT PAGE
+======================================== */
+
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.concerts-hero {
+    position: relative;
+    min-height: 520px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #100609;
+
+    background-image:
+        radial-gradient(
+            ellipse at center,
+            #430912 0%,
+            #080808 75%
+        );
+
+    background-size: cover;
+    background-position: center;
+
+    overflow: hidden;
+}
+
+.concerts-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.85)
+    );
+}
+
+.concerts-hero-content {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+    padding: 80px 15px;
+}
+
+.concerts-hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #ef233c;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 5px;
+
+    margin-bottom: 20px;
+}
+
+.concerts-hero-content h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(55px, 8vw, 110px);
+    font-weight: 400;
+    line-height: 1;
+
+    color: #ffffff;
+
+    margin-bottom: 25px;
+}
+
+.concerts-hero-content h1 span {
+    color: #d90429;
+}
+
+.concerts-hero-content p {
+    max-width: 680px;
+    margin: 0 auto 30px;
+
+    color: #cccccc;
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.concerts-hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* ========================================
+   PUBLIC STATISTICS
+======================================== */
+
+.concert-public-stats {
+    background: #141414;
+
+    border-top: 1px solid #292929;
+    border-bottom: 1px solid #292929;
+}
+
+.concert-public-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.concert-public-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    padding: 35px 15px;
+
+    text-align: center;
+}
+
+.concert-public-stat:not(:last-child) {
+    border-right: 1px solid #292929;
+}
+
+.concert-public-stat i {
+    color: #d90429;
+    font-size: 25px;
+}
+
+.concert-public-stat strong {
+    font-family: var(--heading-font);
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1;
+
+    color: #ffffff;
+}
+
+.concert-public-stat span {
+    color: #aaaaaa;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* ========================================
+   NEXT CONCERT COUNTDOWN
+======================================== */
+
+.next-concert-section {
+    background: #080808;
+    padding-bottom: 25px;
+}
+
+.next-concert-box {
+    position: relative;
+
+    padding: 55px 30px;
+
+    background: radial-gradient(
+        ellipse at top,
+        #2b0a10,
+        #141414 65%
+    );
+
+    border: 1px solid #5a1723;
+    border-radius: 10px;
+
+    text-align: center;
+    overflow: hidden;
+}
+
+.next-concert-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    color: #ef233c;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.concert-live-dot {
+    width: 9px;
+    height: 9px;
+
+    background: #ef233c;
+    border-radius: 50%;
+
+    animation: concertPulse 1.8s infinite;
+}
+
+@keyframes concertPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(217, 4, 41, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 0 8px rgba(217, 4, 41, 0);
+    }
+}
+
+.next-concert-box h2 {
+    font-family: var(--heading-font);
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 400;
+
+    color: #ffffff;
+
+    margin: 15px 0;
+}
+
+.next-concert-meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+
+    color: #bbbbbb;
+    font-size: 13px;
+}
+
+.next-concert-meta i {
+    color: #ef233c;
+    margin-right: 5px;
+}
+
+.concert-countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+
+    max-width: 650px;
+
+    margin: 35px auto;
+}
+
+.concert-countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    padding: 22px 10px;
+
+    background: #080808;
+
+    border: 1px solid #333333;
+    border-bottom: 3px solid #d90429;
+    border-radius: 7px;
+}
+
+.concert-countdown-item strong {
+    font-family: var(--heading-font);
+    font-size: clamp(35px, 6vw, 70px);
+    font-weight: 400;
+    line-height: 1;
+
+    color: #ef233c;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.concert-countdown-item span {
+    color: #aaaaaa;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#countdown-message {
+    color: #ef233c;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+
+/* ========================================
+   CONCERT SECTION
+======================================== */
+
+.upcoming-concert-section {
+    background: #080808;
+    scroll-margin-top: 100px;
+}
+
+.live-concert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   CONCERT CARD
+======================================== */
+
+.live-concert-card {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+
+    background: #141414;
+
+    border: 1px solid #292929;
+    border-radius: 9px;
+
+    overflow: hidden;
+
+    scroll-margin-top: 110px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.live-concert-card:hover {
+    border-color: #a30621;
+
+    box-shadow: 0 8px 35px rgba(217, 4, 41, 0.08);
+}
+
+
+/* ========================================
+   CONCERT POSTER
+======================================== */
+
+.live-concert-poster {
+    position: relative;
+
+    min-height: 360px;
+
+    background: #0c0c0c;
+
+    overflow: hidden;
+}
+
+.concert-poster-button {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+
+    border: none;
+    background: #0c0c0c;
+
+    cursor: zoom-in;
+}
+
+.concert-poster-button img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.concert-poster-button:hover img {
+    transform: scale(1.04);
+}
+
+.concert-poster-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    color: #ffffff;
+    font-size: 30px;
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+
+    pointer-events: none;
+}
+
+.concert-poster-button:hover .concert-poster-overlay,
+.concert-poster-button:focus-visible .concert-poster-overlay {
+    opacity: 1;
+}
+
+
+/* ========================================
+   POSTER PLACEHOLDER
+======================================== */
+
+.concert-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    height: 100%;
+    min-height: 360px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #3b0913,
+        #080808
+    );
+
+    text-align: center;
+}
+
+.concert-image-placeholder i {
+    color: #d90429;
+    font-size: 70px;
+}
+
+.concert-image-placeholder h3 {
+    font-family: var(--heading-font);
+    font-size: 42px;
+    font-weight: 400;
+}
+
+.concert-image-placeholder span {
+    color: #aaaaaa;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+
+/* ========================================
+   DATE BOX
+======================================== */
+
+.live-concert-date {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 72px;
+    padding: 12px 10px;
+
+    background: #d90429;
+    color: #ffffff;
+
+    border-radius: 5px;
+
+    pointer-events: none;
+}
+
+.live-concert-date strong {
+    font-family: var(--heading-font);
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.live-concert-date span {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.live-concert-date small {
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+
+/* ========================================
+   CONCERT INFORMATION
+======================================== */
+
+.live-concert-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 32px;
+
+    min-width: 0;
+}
+
+.live-concert-labels {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+.live-status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 11px;
+
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.status-upcoming {
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+}
+
+.status-cancelled {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+}
+
+.status-postponed {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+}
+
+.status-past {
+    background: #303030;
+    color: #bbbbbb;
+}
+
+.live-featured-label {
+    color: #fbbf24;
+    font-size: 11px;
+}
+
+.live-concert-title {
+    font-family: var(--heading-font);
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 400;
+    line-height: 1.1;
+
+    color: #ffffff;
+
+    margin-bottom: 20px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   CONCERT META
+======================================== */
+
+.live-concert-meta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+
+    width: 100%;
+
+    margin-bottom: 20px;
+}
+
+.live-concert-meta > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    color: #cccccc;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.live-concert-meta i {
+    flex: 0 0 18px;
+
+    color: #ef233c;
+    font-size: 14px;
+
+    margin-top: 4px;
+}
+
+.live-concert-meta span {
+    overflow-wrap: anywhere;
+}
+
+.live-concert-description {
+    color: #aaaaaa;
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   ENTRY INFORMATION
+======================================== */
+
+.live-concert-entry {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 15px;
+
+    background: rgba(217, 4, 41, 0.1);
+
+    border: 1px solid rgba(217, 4, 41, 0.25);
+    border-radius: 5px;
+
+    color: #ef233c;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+
+    margin-bottom: 25px;
+}
+
+.live-concert-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: auto;
+}
+
+.live-concert-actions .btn {
+    font-size: 12px;
+    padding: 12px 20px;
+}
+
+.concert-event-notice {
+    color: #bbbbbb;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    padding-top: 15px;
+    border-top: 1px solid #303030;
+
+    width: 100%;
+}
+
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.concert-empty-state {
+    max-width: 850px;
+
+    margin: 0 auto;
+    padding: 65px 25px;
+
+    background: #141414;
+
+    border: 1px dashed #383838;
+    border-radius: 9px;
+
+    text-align: center;
+}
+
+.concert-empty-state > i {
+    color: #d90429;
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.concert-empty-state h3 {
+    font-family: var(--heading-font);
+    font-size: 38px;
+    font-weight: 400;
+
+    margin-bottom: 15px;
+}
+
+.concert-empty-state p {
+    max-width: 550px;
+
+    margin: 0 auto 25px;
+
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* ========================================
+   CONCERT ANNOUNCEMENTS
+======================================== */
+
+.concert-announcement-section {
+    background: #101010;
+
+    border-top: 1px solid #292929;
+}
+
+
+/* ========================================
+   PAST CONCERTS
+======================================== */
+
+.past-concert-section {
+    background: #101010;
+
+    border-top: 1px solid #292929;
+
+    scroll-margin-top: 100px;
+}
+
+.past-concert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.past-concert-grid .live-concert-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.past-concert-grid .live-concert-poster {
+    height: 300px;
+    min-height: 0;
+}
+
+.past-concert-grid .concert-poster-button img {
+    height: 300px;
+    min-height: 0;
+}
+
+.past-concert-grid .concert-image-placeholder {
+    min-height: 300px;
+}
+
+.past-concert-grid .live-concert-content {
+    padding: 25px;
+}
+
+.past-concert-grid .live-concert-title {
+    font-size: 30px;
+}
+
+.past-concert-grid .live-concert-date {
+    background: #333333;
+}
+
+.past-concert-grid .live-concert-entry {
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   BOOKING SECTION
+======================================== */
+
+.concert-booking-section {
+    background: #080808;
+}
+
+.concert-booking-box {
+    padding: 65px 30px;
+
+    background: linear-gradient(
+        135deg,
+        #22080e,
+        #141414,
+        #22080e
+    );
+
+    border: 1px solid #4c1720;
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.concert-booking-box > i {
+    display: block;
+
+    color: #d90429;
+    font-size: 45px;
+
+    margin-bottom: 20px;
+}
+
+.concert-booking-box h2 {
+    font-family: var(--heading-font);
+    font-size: clamp(38px, 6vw, 65px);
+    font-weight: 400;
+
+    color: #ffffff;
+
+    margin: 15px 0;
+}
+
+.concert-booking-box h2 span {
+    color: #d90429;
+}
+
+.concert-booking-box p {
+    max-width: 700px;
+
+    margin: 0 auto 30px;
+
+    color: #bbbbbb;
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.concert-booking-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* ========================================
+   POSTER LIGHTBOX
+======================================== */
+
+.concert-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: min(92vw, 850px);
+    max-height: 94vh;
+
+    margin: auto;
+    padding: 15px;
+
+    background: #101010;
+
+    color: #ffffff;
+
+    border: 1px solid #333333;
+    border-radius: 8px;
+
+    overflow: auto;
+}
+
+.concert-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.92);
+}
+
+.concert-lightbox-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.concert-lightbox-content img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 78vh;
+
+    object-fit: contain;
+}
+
+.concert-lightbox-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    background: #d90429;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+#concert-lightbox-title {
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 992px) {
+
+    .live-concert-card {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .live-concert-content {
+        padding: 25px;
+    }
+
+    .past-concert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .concerts-hero {
+        min-height: 420px;
+    }
+
+    .concerts-hero-label {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .live-concert-card {
+        grid-template-columns: 1fr;
+    }
+
+    .live-concert-poster {
+        height: 400px;
+        min-height: 0;
+    }
+
+    .concert-poster-button img {
+        min-height: 0;
+        height: 400px;
+        object-fit: contain;
+    }
+
+    .concert-image-placeholder {
+        min-height: 400px;
+    }
+
+    .next-concert-box {
+        padding: 35px 20px;
+    }
+
+    .concert-countdown-grid {
+        gap: 10px;
+    }
+
+    .concert-public-stat {
+        padding: 25px 8px;
+    }
+
+    .concert-public-stat strong {
+        font-size: 34px;
+    }
+
+    .concert-public-stat span {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .concerts-hero-content h1 {
+        font-size: 54px;
+    }
+
+    .concerts-hero-content p {
+        font-size: 13px;
+    }
+
+    .concerts-hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .concert-countdown-grid {
+        gap: 6px;
+    }
+
+    .concert-countdown-item {
+        padding: 15px 4px;
+    }
+
+    .concert-countdown-item strong {
+        font-size: 34px;
+    }
+
+    .concert-countdown-item span {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .next-concert-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .live-concert-poster,
+    .concert-poster-button img {
+        height: 330px;
+    }
+
+    .concert-image-placeholder {
+        min-height: 330px;
+    }
+
+    .live-concert-content {
+        padding: 22px;
+    }
+
+    .live-concert-actions {
+        width: 100%;
+    }
+
+    .live-concert-actions .btn {
+        flex: 1;
+    }
+
+    .past-concert-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .concert-booking-box {
+        padding: 40px 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .concert-live-dot {
+        animation: none;
+    }
+
+    .concert-poster-button img,
+    .live-concert-card {
+        transition: none;
+    }
+
+}
+
+.concert-countdown-grid[hidden],
+#countdown-message[hidden] {
+    display: none !important;
+}

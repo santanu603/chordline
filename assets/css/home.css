@@ -1,0 +1,2209 @@
+/* ========================================
+   CHORDLINE OFFICIAL WEBSITE
+   Homepage Stylesheet
+======================================== */
+
+
+/* ========================================
+   1. HERO SLIDER
+======================================== */
+
+.hero-slider {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 78vh;
+
+    min-height: 580px;
+
+    max-height: 900px;
+
+    overflow: hidden;
+
+    background: #080808;
+
+}
+
+.hero-slide {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+
+}
+
+.hero-slide.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    z-index: 1;
+
+}
+
+
+/* Hero Background */
+
+.hero-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            ellipse at 70% 30%,
+            #550b18,
+            transparent 65%
+        ),
+
+        linear-gradient(
+            135deg,
+            #080808,
+            #20080c,
+            #080808
+        );
+
+}
+
+.hero-background img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+}
+
+.hero-slide.active .hero-background img {
+
+    animation: kenBurns 8s ease-out both;
+
+}
+
+@keyframes kenBurns {
+
+    from {
+
+        transform: scale(1);
+
+    }
+
+    to {
+
+        transform: scale(1.12);
+
+    }
+
+}
+
+
+/* Hero Overlay */
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.72),
+            rgba(0, 0, 0, 0.42),
+            rgba(0, 0, 0, 0.72)
+        ),
+
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.85),
+            transparent 65%
+        );
+
+}
+
+
+/* Hero Content */
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    padding: 40px 60px 90px;
+
+}
+
+.hero-label {
+
+    display: inline-block;
+
+    color: var(--primary-hover);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 6px;
+
+    margin-bottom: 20px;
+
+}
+
+.hero-title {
+
+    font-size: clamp(55px, 11vw, 155px);
+
+    line-height: 1;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    color: #ffffff;
+
+    text-shadow: 0 5px 30px rgba(0, 0, 0, 0.65);
+
+}
+
+.hero-title span {
+
+    color: var(--primary-color);
+
+}
+
+.hero-subtitle {
+
+    color: #dddddd;
+
+    font-size: 15px;
+
+    font-weight: 400;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    margin-top: 25px;
+
+}
+
+.hero-buttons {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 35px;
+
+}
+
+.hero-buttons .btn {
+
+    min-width: 180px;
+
+    padding: 15px 25px;
+
+}
+
+.hero-buttons .btn-outline {
+
+    background: rgba(0, 0, 0, 0.35);
+
+}
+
+.hero-buttons .btn-outline:hover {
+
+    background: var(--primary-color);
+
+}
+
+
+/* Hero Content Animation */
+
+.hero-slide.active .hero-content {
+
+    animation: heroContentIn 0.9s ease both;
+
+}
+
+@keyframes heroContentIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* Slider Arrows */
+
+.hero-arrow {
+
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 48px;
+
+    height: 48px;
+
+    color: #ffffff;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 3px;
+
+    transition: var(--transition);
+
+}
+
+.hero-arrow:hover {
+
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+
+}
+
+.hero-prev {
+
+    left: 25px;
+
+}
+
+.hero-next {
+
+    right: 25px;
+
+}
+
+
+/* Slider Controls */
+
+.hero-controls {
+
+    position: absolute;
+
+    bottom: 65px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+.hero-dots {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+}
+
+.hero-dot {
+
+    width: 12px;
+
+    height: 12px;
+
+    background: #777777;
+
+    border: none;
+
+    border-radius: 20px;
+
+    transition: var(--transition);
+
+}
+
+.hero-dot.active {
+
+    width: 32px;
+
+    background: var(--primary-color);
+
+}
+
+.hero-pause {
+
+    width: 30px;
+
+    height: 30px;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    border: 1px solid #777777;
+
+    border-radius: 3px;
+
+    font-size: 11px;
+
+}
+
+
+/* Scroll Down Indicator */
+
+.hero-scroll {
+
+    position: absolute;
+
+    bottom: 15px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: #bbbbbb;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+}
+
+.hero-scroll i {
+
+    color: var(--primary-hover);
+
+    font-size: 13px;
+
+    animation: scrollBounce 1.8s infinite;
+
+}
+
+@keyframes scrollBounce {
+
+    0%, 100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(5px);
+
+    }
+
+}
+
+
+/* ========================================
+   2. COMMON HOMEPAGE ELEMENTS
+======================================== */
+
+.section-action {
+
+    text-align: center;
+
+    margin-top: 40px;
+
+}
+
+.red-line {
+
+    width: 65px;
+
+    height: 3px;
+
+    background: var(--primary-color);
+
+    margin: 22px 0;
+
+}
+
+.media-placeholder {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #390b14,
+            #151515 75%
+        );
+
+    color: var(--primary-color);
+
+}
+
+.media-placeholder i {
+
+    font-size: 45px;
+
+}
+
+.media-placeholder span {
+
+    color: #aaaaaa;
+
+    font-size: 12px;
+
+}
+
+.media-unavailable {
+
+    color: var(--muted-color);
+
+    font-size: 12px;
+
+}
+
+
+/* ========================================
+   3. ABOUT SECTION
+======================================== */
+
+.home-about {
+
+    background: #0b0b0b;
+
+}
+
+.about-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 70px;
+
+}
+
+.about-image-wrapper {
+
+    position: relative;
+
+    padding: 0 15px 15px 0;
+
+}
+
+.about-image-wrapper::before {
+
+    content: '';
+
+    position: absolute;
+
+    top: 20px;
+
+    left: 20px;
+
+    right: 0;
+
+    bottom: 0;
+
+    border: 2px solid var(--primary-color);
+
+}
+
+.about-image {
+
+    position: relative;
+
+    aspect-ratio: 4 / 3;
+
+    background: #181818;
+
+    overflow: hidden;
+
+}
+
+.about-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.6s ease;
+
+}
+
+.about-image:hover img {
+
+    transform: scale(1.04);
+
+}
+
+.band-image-placeholder {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #3b0913,
+            #111111
+        );
+
+}
+
+.band-image-placeholder i {
+
+    color: var(--primary-color);
+
+    font-size: 70px;
+
+}
+
+.band-image-placeholder span {
+
+    font-family: var(--heading-font);
+
+    font-size: 40px;
+
+    letter-spacing: 3px;
+
+}
+
+.about-image-badge {
+
+    position: absolute;
+
+    bottom: 35px;
+
+    right: -10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px 22px;
+
+    background: var(--primary-color);
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+
+}
+
+.about-content .section-label {
+
+    display: block;
+
+    color: var(--primary-hover);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+
+}
+
+.about-content h2 {
+
+    font-size: clamp(42px, 6vw, 72px);
+
+    line-height: 1;
+
+}
+
+.about-content h2 span {
+
+    display: block;
+
+    color: var(--primary-color);
+
+}
+
+.about-content p {
+
+    color: #b5b5b5;
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    margin-bottom: 18px;
+
+}
+
+.about-content .btn {
+
+    margin-top: 12px;
+
+}
+
+
+/* ========================================
+   4. AUDIO TRACKS
+======================================== */
+
+.home-track-list {
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+.home-track {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 20px;
+
+    background: #1b1b1b;
+
+    border: 1px solid #303030;
+
+    border-left: 3px solid var(--primary-color);
+
+    border-radius: 5px;
+
+    transition: var(--transition);
+
+}
+
+.home-track:hover {
+
+    background: #222222;
+
+    border-color: var(--primary-color);
+
+}
+
+.track-cover {
+
+    width: 110px;
+
+    height: 110px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border-radius: 4px;
+
+}
+
+.track-cover img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+.track-content {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.track-content h3 {
+
+    font-size: 28px;
+
+    letter-spacing: 1px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.track-meta {
+
+    color: #aaaaaa;
+
+    font-size: 12px;
+
+    margin: 5px 0 12px;
+
+}
+
+.home-audio-player {
+
+    width: 100%;
+
+    height: 42px;
+
+    display: block;
+
+    color-scheme: dark;
+
+}
+
+.track-duration {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #aaaaaa;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+
+}
+
+.track-duration i {
+
+    color: var(--primary-color);
+
+}
+
+
+/* ========================================
+   5. FEATURED VIDEOS
+======================================== */
+
+.home-video-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+}
+
+.home-video-card {
+
+    background: #151515;
+
+    border: 1px solid #292929;
+
+    border-radius: 5px;
+
+    overflow: hidden;
+
+    transition: var(--transition);
+
+}
+
+.home-video-card:hover {
+
+    border-color: var(--primary-color);
+
+    transform: translateY(-5px);
+
+}
+
+.video-preview {
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    background: #000000;
+
+    overflow: hidden;
+
+}
+
+.video-preview iframe,
+.video-preview video {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    border: none;
+
+}
+
+.video-preview video {
+
+    object-fit: contain;
+
+}
+
+.video-card-content {
+
+    padding: 20px;
+
+}
+
+.video-card-content h3 {
+
+    font-size: 25px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.video-date {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 8px;
+
+    color: #aaaaaa;
+
+    font-size: 12px;
+
+}
+
+.video-date i {
+
+    color: var(--primary-color);
+
+}
+
+
+/* ========================================
+   6. UPCOMING CONCERTS
+======================================== */
+
+.home-concerts {
+
+    background:
+
+        radial-gradient(
+            ellipse at top right,
+            rgba(217, 4, 41, 0.12),
+            transparent 65%
+        ),
+
+        #111111;
+
+    border-top: 1px solid #242424;
+
+    border-bottom: 1px solid #242424;
+
+}
+
+.home-concert-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+}
+
+.home-concert-card {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 22px;
+
+    background: #1b1b1b;
+
+    border: 1px solid #303030;
+
+    border-radius: 5px;
+
+    transition: var(--transition);
+
+}
+
+.home-concert-card:hover {
+
+    border-color: var(--primary-color);
+
+}
+
+.concert-date {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 95px;
+
+    min-height: 110px;
+
+    flex-shrink: 0;
+
+    background: var(--primary-color);
+
+    border-radius: 3px;
+
+    color: #ffffff;
+
+}
+
+.concert-date strong {
+
+    font-family: var(--heading-font);
+
+    font-size: 48px;
+
+    font-weight: 400;
+
+    line-height: 1;
+
+}
+
+.concert-date span {
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    font-size: 14px;
+
+}
+
+.concert-date small {
+
+    font-size: 10px;
+
+    opacity: 0.85;
+
+}
+
+.concert-info {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.concert-info h3 {
+
+    font-size: 30px;
+
+    margin-bottom: 10px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.concert-info p {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    color: #aaaaaa;
+
+    font-size: 13px;
+
+    margin-bottom: 6px;
+
+}
+
+.concert-info i {
+
+    color: var(--primary-hover);
+
+    width: 15px;
+
+    margin-top: 4px;
+
+}
+
+.concert-action {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 12px;
+
+}
+
+.concert-entry {
+
+    display: inline-block;
+
+    color: var(--primary-hover);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+}
+
+.concert-action .btn {
+
+    font-size: 11px;
+
+    padding: 10px 20px;
+
+}
+
+
+/* ========================================
+   7. GALLERY
+======================================== */
+
+.home-gallery-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+.home-gallery-item {
+
+    position: relative;
+
+    display: block;
+
+    aspect-ratio: 4 / 3;
+
+    background: #181818;
+
+    overflow: hidden;
+
+    border: 1px solid #292929;
+
+    border-radius: 4px;
+
+}
+
+.home-gallery-item img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+
+}
+
+.gallery-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    text-align: center;
+
+    background: rgba(100, 0, 20, 0.75);
+
+    opacity: 0;
+
+    transition: var(--transition);
+
+}
+
+.gallery-overlay i {
+
+    font-size: 32px;
+
+    color: #ffffff;
+
+}
+
+.gallery-overlay span {
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+}
+
+.home-gallery-item:hover img,
+.home-gallery-item:focus-visible img {
+
+    transform: scale(1.1);
+
+}
+
+.home-gallery-item:hover .gallery-overlay,
+.home-gallery-item:focus-visible .gallery-overlay {
+
+    opacity: 1;
+
+}
+
+
+/* ========================================
+   8. BOOKING SECTION
+======================================== */
+
+.booking-section {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 80px 0;
+
+    background:
+
+        repeating-linear-gradient(
+            135deg,
+            transparent,
+            transparent 60px,
+            rgba(0, 0, 0, 0.04) 60px,
+            rgba(0, 0, 0, 0.04) 120px
+        ),
+
+        linear-gradient(
+            120deg,
+            #850019,
+            #d90429,
+            #850019
+        );
+
+    text-align: center;
+
+}
+
+.booking-content {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+.booking-label {
+
+    display: block;
+
+    color: #ffdddd;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 15px;
+
+}
+
+.booking-content h2 {
+
+    font-size: clamp(45px, 7vw, 85px);
+
+    color: #ffffff;
+
+    line-height: 1;
+
+}
+
+.booking-content h2 span {
+
+    color: #ffffff;
+
+}
+
+.booking-content p {
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+
+    margin-top: 20px;
+
+}
+
+.booking-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 16px 30px;
+
+    margin-top: 30px;
+
+    background: #080808;
+
+    color: #ffffff;
+
+    border: 1px solid #080808;
+
+    border-radius: 3px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+
+}
+
+.booking-btn:hover {
+
+    background: #ffffff;
+
+    color: #080808;
+
+    border-color: #ffffff;
+
+}
+
+
+/* ========================================
+   9. GALLERY LIGHTBOX
+======================================== */
+
+.gallery-lightbox {
+
+    position: fixed;
+
+    inset: 0;
+
+    margin: auto;
+
+    width: min(94vw, 1200px);
+
+    max-width: 94vw;
+
+    max-height: 94vh;
+
+    padding: 45px 20px 20px;
+
+    background: #111111;
+
+    color: #ffffff;
+
+    border: 1px solid #333333;
+
+    border-radius: 5px;
+
+    text-align: center;
+
+    overflow: auto;
+
+}
+
+.gallery-lightbox::backdrop {
+
+    background: rgba(0, 0, 0, 0.94);
+
+}
+
+.gallery-lightbox img {
+
+    max-width: 100%;
+
+    max-height: 75vh;
+
+    object-fit: contain;
+
+    margin: 0 auto;
+
+}
+
+.lightbox-close {
+
+    position: absolute;
+
+    top: 8px;
+
+    right: 12px;
+
+    width: 35px;
+
+    height: 35px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 25px;
+
+}
+
+.lightbox-close:hover {
+
+    color: var(--primary-hover);
+
+}
+
+#lightbox-caption {
+
+    margin-top: 15px;
+
+    color: #cccccc;
+
+    font-size: 13px;
+
+}
+
+
+/* ========================================
+   10. TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 992px) {
+
+    .hero-slider {
+
+        height: 70vh;
+
+        min-height: 520px;
+
+    }
+
+    .hero-title {
+
+        font-size: clamp(55px, 12vw, 110px);
+
+    }
+
+    .hero-subtitle {
+
+        font-size: 13px;
+
+        letter-spacing: 2px;
+
+    }
+
+    .about-grid {
+
+        gap: 35px;
+
+    }
+
+    .home-video-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .home-gallery-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* ========================================
+   11. MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+
+    .hero-slider {
+
+        height: 70vh;
+
+        min-height: 480px;
+
+        max-height: 650px;
+
+    }
+
+    .hero-content {
+
+        padding: 30px 35px 90px;
+
+    }
+
+    .hero-label {
+
+        font-size: 10px;
+
+        letter-spacing: 3px;
+
+    }
+
+    .hero-title {
+
+        font-size: clamp(48px, 12vw, 85px);
+
+        letter-spacing: 2px;
+
+    }
+
+    .hero-subtitle {
+
+        font-size: 11px;
+
+        letter-spacing: 2px;
+
+        margin-top: 18px;
+
+    }
+
+    .hero-arrow {
+
+        width: 32px;
+
+        height: 38px;
+
+        font-size: 12px;
+
+    }
+
+    .hero-prev {
+
+        left: 8px;
+
+    }
+
+    .hero-next {
+
+        right: 8px;
+
+    }
+
+    .hero-buttons {
+
+        gap: 10px;
+
+        margin-top: 25px;
+
+    }
+
+    .hero-buttons .btn {
+
+        min-width: 150px;
+
+        padding: 12px 18px;
+
+        font-size: 11px;
+
+    }
+
+    .about-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+
+    }
+
+    .about-image-badge {
+
+        right: 0;
+
+    }
+
+    .about-content h2 {
+
+        font-size: 55px;
+
+    }
+
+    .home-track {
+
+        gap: 15px;
+
+        padding: 15px;
+
+    }
+
+    .track-cover {
+
+        width: 85px;
+
+        height: 85px;
+
+    }
+
+    .track-content h3 {
+
+        font-size: 23px;
+
+    }
+
+    .track-duration {
+
+        display: none;
+
+    }
+
+    .home-concert-card {
+
+        flex-wrap: wrap;
+
+        gap: 15px;
+
+        padding: 15px;
+
+    }
+
+    .concert-date {
+
+        width: 75px;
+
+        min-height: 95px;
+
+    }
+
+    .concert-date strong {
+
+        font-size: 40px;
+
+    }
+
+    .concert-info h3 {
+
+        font-size: 25px;
+
+    }
+
+    .concert-action {
+
+        width: 100%;
+
+        flex-direction: row;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        padding-top: 15px;
+
+        border-top: 1px solid #333333;
+
+    }
+
+    .booking-section {
+
+        padding: 60px 0;
+
+    }
+
+    .booking-label {
+
+        font-size: 10px;
+
+        letter-spacing: 2px;
+
+    }
+
+}
+
+
+/* ========================================
+   12. SMALL MOBILE DEVICES
+======================================== */
+
+@media (max-width: 480px) {
+
+    .hero-slider {
+
+        min-height: 500px;
+
+    }
+
+    .hero-title {
+
+        font-size: clamp(38px, 11vw, 58px);
+
+    }
+
+    .hero-buttons {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        max-width: 220px;
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+    .hero-subtitle {
+
+        letter-spacing: 1px;
+
+    }
+
+    .about-content h2 {
+
+        font-size: 45px;
+
+    }
+
+    .about-image-badge {
+
+        font-size: 10px;
+
+        padding: 12px 15px;
+
+    }
+
+    .home-track {
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+        flex-wrap: wrap;
+
+    }
+
+    .track-cover {
+
+        width: 65px;
+
+        height: 65px;
+
+    }
+
+    .track-content {
+
+        flex-basis: 200px;
+
+    }
+
+    .track-content h3 {
+
+        font-size: 21px;
+
+    }
+
+    .home-video-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .home-gallery-grid {
+
+        gap: 8px;
+
+    }
+
+    .gallery-overlay i {
+
+        font-size: 22px;
+
+    }
+
+    .gallery-overlay span {
+
+        font-size: 10px;
+
+    }
+
+    .concert-info p {
+
+        font-size: 11px;
+
+    }
+
+    .booking-content h2 {
+
+        font-size: 45px;
+
+    }
+
+    .booking-content p {
+
+        font-size: 11px;
+
+        line-height: 2;
+
+    }
+
+}
+
+
+/* ========================================
+   13. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-slide,
+    .hero-slide.active .hero-background img,
+    .hero-slide.active .hero-content,
+    .hero-scroll i {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+
+/* ========================================
+   HOMEPAGE FEATURED CONCERTS
+======================================== */
+
+.home-live-concert-section {
+    background: #101010;
+}
+
+.home-live-concert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.home-live-concert-card {
+    display: flex;
+    flex-direction: column;
+
+    background: #161616;
+
+    border: 1px solid #292929;
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.home-live-concert-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #d90429;
+
+    box-shadow: 0 10px 35px rgba(217, 4, 41, 0.12);
+}
+
+
+/* CONCERT POSTER */
+
+.home-live-concert-poster {
+    position: relative;
+
+    height: 340px;
+
+    background: #080808;
+
+    overflow: hidden;
+}
+
+.home-live-concert-poster img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.home-live-concert-card:hover img {
+    transform: scale(1.05);
+}
+
+
+/* PLACEHOLDER */
+
+.home-concert-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    height: 100%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #400a15,
+        #080808
+    );
+}
+
+.home-concert-placeholder i {
+    color: #d90429;
+    font-size: 60px;
+}
+
+.home-concert-placeholder h3 {
+    font-family: var(--heading-font);
+    font-size: 40px;
+    font-weight: 400;
+}
+
+.home-concert-placeholder span {
+    color: #aaaaaa;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* CONCERT DATE */
+
+.home-live-concert-date {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 65px;
+    padding: 10px;
+
+    background: #d90429;
+    color: #ffffff;
+
+    border-radius: 5px;
+}
+
+.home-live-concert-date strong {
+    font-family: var(--heading-font);
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.home-live-concert-date span {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.home-live-concert-date small {
+    font-size: 10px;
+}
+
+
+/* CONCERT CONTENT */
+
+.home-live-concert-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+
+    padding: 25px;
+}
+
+.home-concert-entry {
+    display: inline-flex;
+
+    padding: 6px 10px;
+
+    background: rgba(217, 4, 41, 0.12);
+
+    color: #ef233c;
+
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+}
+
+.home-live-concert-content h3 {
+    font-family: var(--heading-font);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.2;
+
+    color: #ffffff;
+
+    margin-bottom: 15px;
+
+    overflow-wrap: anywhere;
+}
+
+.home-live-concert-content p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: #aaaaaa;
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    margin-bottom: 10px;
+}
+
+.home-live-concert-content p i {
+    color: #ef233c;
+    margin-top: 4px;
+}
+
+.home-concert-details-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+
+    padding-top: 18px;
+
+    margin-top: auto;
+
+    border-top: 1px solid #303030;
+
+    color: #ef233c;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-decoration: none;
+}
+
+.home-concert-details-link:hover {
+    color: #ffffff;
+}
+
+
+/* EMPTY STATE */
+
+.home-concert-empty {
+    padding: 50px 20px;
+
+    background: #151515;
+
+    border: 1px dashed #383838;
+    border-radius: 8px;
+
+    text-align: center;
+}
+
+.home-concert-empty i {
+    color: #d90429;
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.home-concert-empty h3 {
+    font-family: var(--heading-font);
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.home-concert-empty p {
+    color: #aaaaaa;
+    font-size: 13px;
+}
+
+.home-concert-view-all {
+    margin-top: 35px;
+    text-align: center;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+
+    .home-live-concert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .home-live-concert-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-live-concert-poster {
+        height: 380px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-live-concert-card,
+    .home-live-concert-poster img {
+        transition: none;
+    }
+
+    .home-live-concert-card:hover {
+        transform: none;
+    }
+
+}

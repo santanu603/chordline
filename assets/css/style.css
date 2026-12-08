@@ -1,0 +1,1121 @@
+/* ========================================
+   CHORDLINE OFFICIAL WEBSITE
+   Main Stylesheet
+======================================== */
+
+/* ========================================
+   1. CSS Variables
+======================================== */
+
+:root {
+
+    --primary-color: #d90429;
+    --primary-hover: #ef233c;
+
+    --background-color: #080808;
+    --surface-color: #141414;
+    --surface-light: #202020;
+
+    --text-color: #f5f5f5;
+    --muted-color: #aaaaaa;
+    --border-color: #292929;
+
+    --heading-font: 'Bebas Neue', sans-serif;
+    --body-font: 'Poppins', sans-serif;
+
+    --transition: all 0.3s ease;
+
+}
+
+/* ========================================
+   2. Global Reset
+======================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+
+}
+
+body {
+
+    background: var(--background-color);
+    color: var(--text-color);
+    font-family: var(--body-font);
+    font-size: 15px;
+    line-height: 1.7;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+
+    font-family: var(--heading-font);
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.2;
+
+}
+
+a {
+
+    color: inherit;
+    text-decoration: none;
+
+}
+
+ul {
+
+    list-style: none;
+
+}
+
+img {
+
+    display: block;
+    max-width: 100%;
+    height: auto;
+
+}
+
+button,
+input,
+textarea,
+select {
+
+    font: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+button:focus-visible,
+a:focus-visible {
+
+    outline: 2px solid var(--primary-hover);
+    outline-offset: 5px;
+
+}
+
+::selection {
+
+    background: var(--primary-color);
+    color: #ffffff;
+
+}
+
+/* ========================================
+   3. Common Layout
+======================================== */
+
+.container {
+
+    width: 92%;
+    max-width: 1320px;
+    margin: 0 auto;
+
+}
+
+.main-content {
+
+    flex: 1;
+
+}
+
+.section {
+
+    padding: 85px 0;
+
+}
+
+.section-dark {
+
+    background: var(--surface-color);
+
+}
+
+.text-center {
+
+    text-align: center;
+
+}
+
+.text-red {
+
+    color: var(--primary-color);
+
+}
+
+/* ========================================
+   4. Common Buttons
+======================================== */
+
+.btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 27px;
+
+    background: var(--primary-color);
+    color: #ffffff;
+
+    border: 1px solid var(--primary-color);
+    border-radius: 3px;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    transition: var(--transition);
+
+}
+
+.btn:hover {
+
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+
+    transform: translateY(-2px);
+
+}
+
+.btn-outline {
+
+    background: transparent;
+    border-color: var(--primary-color);
+
+}
+
+.btn-outline:hover {
+
+    background: var(--primary-color);
+
+}
+
+/* ========================================
+   5. Top Bar
+======================================== */
+
+.top-bar {
+
+    background: #050505;
+    border-bottom: 1px solid #242424;
+
+    padding: 8px 0;
+
+    font-size: 11px;
+    color: var(--muted-color);
+
+}
+
+.top-bar-inner {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+}
+
+.top-bar-left,
+.top-bar-right,
+.top-location {
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+}
+
+.top-bar-left i,
+.top-location i {
+
+    color: var(--primary-color);
+
+}
+
+.top-bar-right {
+
+    gap: 25px;
+
+}
+
+.top-socials {
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+}
+
+.top-socials:empty {
+
+    display: none;
+
+}
+
+.top-socials a {
+
+    color: #b5b5b5;
+    font-size: 13px;
+
+    transition: var(--transition);
+
+}
+
+.top-socials a:hover {
+
+    color: var(--primary-hover);
+
+}
+
+/* ========================================
+   6. Sticky Header
+======================================== */
+
+.site-header {
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+
+    background: #101010;
+
+    border-bottom: 2px solid var(--primary-color);
+
+    transition: box-shadow 0.3s ease;
+
+}
+
+.site-header.scrolled {
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.7);
+
+}
+
+.navbar-container {
+
+    min-height: 88px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+
+}
+
+/* ========================================
+   7. Band Logo
+======================================== */
+
+.brand-logo {
+
+    display: inline-flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+}
+
+.brand-logo img {
+
+    width: auto;
+    max-width: 220px;
+    max-height: 70px;
+
+    object-fit: contain;
+
+}
+
+.brand-text {
+
+    font-family: var(--heading-font);
+
+    font-size: 45px;
+    line-height: 1;
+
+    letter-spacing: 1.5px;
+
+    color: #ffffff;
+
+}
+
+.brand-text span {
+
+    color: var(--primary-color);
+
+}
+
+/* ========================================
+   8. Navigation Menu
+======================================== */
+
+.nav-menu {
+
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+}
+
+.nav-link {
+
+    position: relative;
+
+    display: block;
+
+    padding: 12px 0;
+
+    color: #dddddd;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    transition: var(--transition);
+
+}
+
+.nav-link::after {
+
+    content: '';
+
+    position: absolute;
+
+    left: 0;
+    bottom: 3px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--primary-color);
+
+    transition: width 0.3s ease;
+
+}
+
+.nav-link:hover,
+.nav-link.active {
+
+    color: var(--primary-hover);
+
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+
+    width: 100%;
+
+}
+
+/* ========================================
+   9. Mobile Menu Button
+======================================== */
+
+.menu-toggle {
+
+    display: none;
+
+    width: 44px;
+    height: 42px;
+
+    background: transparent;
+
+    border: 1px solid #333333;
+    border-radius: 4px;
+
+    padding: 9px;
+
+}
+
+.menu-toggle span {
+
+    display: block;
+
+    width: 100%;
+    height: 2px;
+
+    background: #ffffff;
+
+    margin: 5px 0;
+
+    transition: var(--transition);
+
+}
+
+.menu-toggle.active span:nth-child(1) {
+
+    transform: translateY(7px) rotate(45deg);
+
+}
+
+.menu-toggle.active span:nth-child(2) {
+
+    opacity: 0;
+
+}
+
+.menu-toggle.active span:nth-child(3) {
+
+    transform: translateY(-7px) rotate(-45deg);
+
+}
+
+/* ========================================
+   10. Temporary Homepage
+======================================== */
+
+.welcome-section {
+
+    min-height: 560px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 90px 20px;
+
+    background:
+
+        radial-gradient(
+            ellipse at top,
+            rgba(217, 4, 41, 0.20),
+            transparent 65%
+        ),
+
+        #080808;
+
+}
+
+.welcome-label {
+
+    display: inline-block;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--primary-hover);
+
+    text-transform: uppercase;
+    letter-spacing: 5px;
+
+    margin-bottom: 15px;
+
+}
+
+.welcome-title {
+
+    font-size: clamp(65px, 13vw, 145px);
+
+    line-height: 1;
+    letter-spacing: 5px;
+
+}
+
+.welcome-title span {
+
+    color: var(--primary-color);
+
+}
+
+.welcome-tagline {
+
+    color: #bbbbbb;
+
+    font-size: 14px;
+
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    margin-top: 18px;
+
+}
+
+.welcome-buttons {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 35px;
+
+}
+
+/* ========================================
+   11. Inner Page Banner
+======================================== */
+
+.page-banner {
+
+    padding: 75px 0;
+
+    text-align: center;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #080808,
+            #26090e,
+            #080808
+        );
+
+    border-bottom: 1px solid #292929;
+
+}
+
+.page-banner h1 {
+
+    font-size: clamp(45px, 8vw, 75px);
+
+    letter-spacing: 3px;
+
+}
+
+.page-banner h1::after {
+
+    content: '';
+
+    display: block;
+
+    width: 60px;
+    height: 3px;
+
+    background: var(--primary-color);
+
+    margin: 15px auto;
+
+}
+
+.breadcrumb {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 12px;
+
+    color: var(--muted-color);
+
+}
+
+.breadcrumb a:hover {
+
+    color: var(--primary-hover);
+
+}
+
+.breadcrumb i {
+
+    font-size: 9px;
+
+    color: var(--primary-color);
+
+}
+
+/* ========================================
+   12. Section Heading
+======================================== */
+
+.section-heading {
+
+    text-align: center;
+
+    margin-bottom: 45px;
+
+}
+
+.section-heading .section-label {
+
+    display: block;
+
+    color: var(--primary-hover);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
+
+}
+
+.section-heading h2 {
+
+    font-size: clamp(35px, 6vw, 55px);
+
+    letter-spacing: 2px;
+
+}
+
+.section-heading h2::after {
+
+    content: '';
+
+    display: block;
+
+    width: 50px;
+    height: 3px;
+
+    background: var(--primary-color);
+
+    margin: 15px auto;
+
+}
+
+.section-heading p {
+
+    color: var(--muted-color);
+
+    max-width: 650px;
+
+    margin: 0 auto;
+
+}
+
+/* ========================================
+   13. Empty Content / Placeholder
+======================================== */
+
+.empty-state {
+
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    padding: 55px 25px;
+
+    text-align: center;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+}
+
+.empty-state > i {
+
+    font-size: 45px;
+
+    color: var(--primary-color);
+
+    margin-bottom: 20px;
+
+}
+
+.empty-state h2 {
+
+    font-size: 34px;
+
+    margin-bottom: 12px;
+
+}
+
+.empty-state p {
+
+    color: var(--muted-color);
+
+}
+
+/* ========================================
+   14. Website Footer
+======================================== */
+
+.site-footer {
+
+    background: #111111;
+
+    border-top: 2px solid var(--primary-color);
+
+}
+
+.footer-grid {
+
+    display: grid;
+
+    grid-template-columns: 1.4fr 0.8fr 1fr 1.2fr;
+
+    gap: 40px;
+
+    padding-top: 65px;
+    padding-bottom: 55px;
+
+}
+
+.footer-logo {
+
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+}
+
+.footer-logo img {
+
+    max-width: 200px;
+    max-height: 85px;
+
+    object-fit: contain;
+
+}
+
+.footer-about p {
+
+    color: var(--muted-color);
+
+    font-size: 13px;
+    line-height: 1.9;
+
+}
+
+.footer-column h3 {
+
+    font-size: 25px;
+
+    color: #ffffff;
+
+    margin-bottom: 25px;
+
+}
+
+.footer-column h3::after {
+
+    content: '';
+
+    display: block;
+
+    width: 32px;
+    height: 2px;
+
+    background: var(--primary-color);
+
+    margin-top: 10px;
+
+}
+
+/* Footer Links */
+
+.footer-links li {
+
+    margin-bottom: 12px;
+
+}
+
+.footer-links a {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--muted-color);
+
+    font-size: 13px;
+
+    transition: var(--transition);
+
+}
+
+.footer-links i {
+
+    color: var(--primary-color);
+
+    font-size: 11px;
+
+}
+
+.footer-links a:hover {
+
+    color: #ffffff;
+
+    transform: translateX(4px);
+
+}
+
+/* Footer Social Icons */
+
+.footer-socials {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 22px;
+
+}
+
+.footer-socials:empty {
+
+    display: none;
+
+}
+
+.footer-socials a {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: #202020;
+
+    border: 1px solid #303030;
+    border-radius: 4px;
+
+    font-size: 15px;
+
+    transition: var(--transition);
+
+}
+
+.footer-socials a:hover {
+
+    background: var(--primary-color);
+
+    border-color: var(--primary-color);
+
+    transform: translateY(-3px);
+
+}
+
+/* Footer Contact */
+
+.footer-contact li {
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+    color: var(--muted-color);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.footer-contact i {
+
+    color: var(--primary-color);
+
+    margin-top: 5px;
+
+}
+
+.footer-contact a:hover {
+
+    color: #ffffff;
+
+}
+
+.footer-booking-btn {
+
+    margin-top: 10px;
+
+    padding: 10px 17px;
+
+    font-size: 12px;
+
+}
+
+/* ========================================
+   15. Footer Bottom
+======================================== */
+
+.footer-bottom {
+
+    background: #090909;
+
+    border-top: 1px solid #262626;
+
+    padding: 18px 0;
+
+}
+
+.footer-bottom-inner {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+}
+
+.footer-bottom p {
+
+    color: #999999;
+
+    font-size: 11px;
+
+}
+
+.footer-bottom i {
+
+    color: var(--primary-color);
+
+    margin-left: 3px;
+
+}
+
+/* ========================================
+   16. Back to Top Button
+======================================== */
+
+.back-to-top {
+
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: var(--primary-color);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 4px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition: var(--transition);
+
+}
+
+.back-to-top.show {
+
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+
+}
+
+.back-to-top:hover {
+
+    background: var(--primary-hover);
+
+}
+
+/* ========================================
+   17. Floating WhatsApp Button
+======================================== */
+
+.whatsapp-button {
+
+    position: fixed;
+
+    bottom: 25px;
+    left: 25px;
+
+    z-index: 999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    background: #25d366;
+    color: #ffffff;
+
+    border-radius: 50%;
+
+    font-size: 28px;
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+
+    transition: var(--transition);
+
+}
+
+.whatsapp-button:hover {
+
+    transform: translateY(-4px);
+
+    background: #1ebe5d;
+
+}
+
+/* ========================================
+   18. Reduced Motion Accessibility
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        transition: none !important;
+
+    }
+
+}

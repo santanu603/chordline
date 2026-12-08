@@ -1,0 +1,926 @@
+/* ========================================
+   CHORDLINE CONCERT MANAGEMENT
+======================================== */
+
+.concert-admin-page {
+    --concert-primary: #d90429;
+    --concert-hover: #ef233c;
+    --concert-surface: #151515;
+    --concert-input: #0d0d0d;
+    --concert-border: #303030;
+    --concert-muted: #999999;
+
+    width: 100%;
+    min-width: 0;
+    color: #f5f5f5;
+}
+
+.concert-admin-page * {
+    box-sizing: border-box;
+}
+
+.concert-admin-page [hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   PAGE HEADING
+======================================== */
+
+.concert-page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.concert-eyebrow {
+    color: #ef233c;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.concert-page-heading h1 {
+    font-size: 32px;
+    font-weight: 600;
+    margin: 7px 0;
+    color: #ffffff;
+}
+
+.concert-page-heading p {
+    color: #999999;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.concert-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 42px;
+    padding: 11px 19px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.concert-btn-primary {
+    background: #d90429;
+    color: #ffffff;
+}
+
+.concert-btn-primary:hover {
+    background: #ef233c;
+    color: #ffffff;
+}
+
+.concert-btn-outline {
+    background: transparent;
+    color: #cccccc;
+    border-color: #3b3b3b;
+}
+
+.concert-btn-outline:hover {
+    color: #ffffff;
+    border-color: #d90429;
+}
+
+
+/* ========================================
+   ALERT MESSAGES
+======================================== */
+
+.concert-alert {
+    padding: 15px 20px;
+    margin-bottom: 25px;
+
+    border: 1px solid;
+    border-radius: 6px;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.concert-alert-success {
+    color: #86efac;
+    background: #10251a;
+    border-color: #225c38;
+}
+
+.concert-alert-error {
+    color: #fda4af;
+    background: #301018;
+    border-color: #732235;
+}
+
+.concert-alert i {
+    margin-right: 8px;
+}
+
+
+/* ========================================
+   STATISTICS CARDS
+======================================== */
+
+.concert-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.concert-stat-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 23px;
+
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 8px;
+
+    overflow: hidden;
+}
+
+.concert-stat-card > span {
+    color: #aaaaaa;
+    font-size: 12px;
+}
+
+.concert-stat-card > strong {
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.concert-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: rgba(217, 4, 41, 0.15);
+    color: #ef233c;
+
+    border-radius: 7px;
+
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.concert-stat-icon.stat-green {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+}
+
+.concert-stat-icon.stat-blue {
+    color: #60a5fa;
+    background: rgba(96, 165, 250, 0.12);
+}
+
+.concert-stat-icon.stat-gold {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+}
+
+
+/* ========================================
+   CONTENT PANELS
+======================================== */
+
+.concert-panel {
+    padding: 28px;
+    margin-bottom: 30px;
+
+    background: #151515;
+
+    border: 1px solid #292929;
+    border-radius: 8px;
+
+    min-width: 0;
+    scroll-margin-top: 100px;
+}
+
+.concert-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #292929;
+}
+
+.concert-panel-heading h2 {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.concert-panel-heading p {
+    color: #999999;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   CONCERT FORM
+======================================== */
+
+.concert-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.concert-full-width {
+    grid-column: 1 / -1;
+}
+
+.concert-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.concert-field > label {
+    color: #dddddd;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.concert-field input:not([type="checkbox"]),
+.concert-field select,
+.concert-field textarea,
+.concert-filter-form select,
+.concert-search-box input {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 14px;
+
+    background: #0d0d0d;
+    color: #eeeeee;
+
+    border: 1px solid #303030;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+    color-scheme: dark;
+
+    transition: border-color 0.2s ease;
+}
+
+.concert-field input:focus,
+.concert-field select:focus,
+.concert-field textarea:focus,
+.concert-filter-form select:focus,
+.concert-search-box:focus-within {
+    border-color: #d90429;
+}
+
+.concert-field textarea {
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.concert-field input::placeholder,
+.concert-field textarea::placeholder,
+.concert-search-box input::placeholder {
+    color: #777777;
+}
+
+.concert-field small {
+    color: #999999;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   POSTER UPLOAD
+======================================== */
+
+.concert-upload-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+
+    padding: 30px;
+
+    background: #101010;
+
+    border: 2px dashed #3b3b3b;
+    border-radius: 8px;
+
+    transition: 0.2s ease;
+}
+
+.concert-upload-area:hover {
+    border-color: #d90429;
+}
+
+.concert-upload-content {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+.concert-upload-content > i {
+    color: #ef233c;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.concert-upload-content h3 {
+    color: #eeeeee;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.concert-upload-content p {
+    color: #999999;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.concert-upload-content input[type="file"] {
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.concert-upload-content input::file-selector-button {
+    padding: 8px 12px;
+    margin-right: 10px;
+
+    background: #d90429;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+.concert-poster-preview {
+    flex: 0 0 160px;
+    width: 160px;
+
+    background: #080808;
+
+    border: 1px solid #333333;
+    border-radius: 6px;
+
+    overflow: hidden;
+}
+
+.concert-poster-preview img {
+    display: block;
+
+    width: 100%;
+    max-height: 240px;
+
+    object-fit: contain;
+}
+
+#poster-file-name {
+    display: block;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+.concert-remove-poster {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #fda4af !important;
+
+    cursor: pointer;
+}
+
+
+/* ========================================
+   PUBLISHING OPTIONS
+======================================== */
+
+.concert-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.concert-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    padding: 18px;
+
+    background: #101010;
+
+    border: 1px solid #303030;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.concert-option input,
+.concert-remove-poster input {
+    width: 17px;
+    height: 17px;
+
+    accent-color: #d90429;
+
+    flex-shrink: 0;
+}
+
+.concert-option span {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.concert-option strong {
+    color: #eeeeee;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.concert-option small {
+    color: #999999;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.concert-form-actions {
+    display: flex;
+    gap: 12px;
+
+    margin-top: 25px;
+    padding-top: 22px;
+
+    border-top: 1px solid #292929;
+}
+
+
+/* ========================================
+   SEARCH AND FILTER
+======================================== */
+
+.concert-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.concert-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex: 1 1 250px;
+
+    padding-left: 14px;
+
+    background: #0d0d0d;
+
+    border: 1px solid #303030;
+    border-radius: 6px;
+}
+
+.concert-search-box i {
+    color: #888888;
+    font-size: 13px;
+}
+
+.concert-search-box input {
+    border: none;
+    background: transparent;
+    padding-left: 0;
+}
+
+.concert-filter-form select {
+    width: auto;
+    min-width: 175px;
+}
+
+
+/* ========================================
+   CONCERT TABLE
+======================================== */
+
+.concert-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.concert-table {
+    width: 100%;
+    min-width: 1050px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+.concert-table th {
+    padding: 15px 12px;
+
+    background: #101010;
+    color: #999999;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+}
+
+.concert-table td {
+    padding: 17px 12px;
+
+    border-bottom: 1px solid #292929;
+
+    color: #dddddd;
+    font-size: 12px;
+
+    vertical-align: middle;
+}
+
+.concert-table tbody tr:hover {
+    background: #1b1b1b;
+}
+
+.concert-table-poster,
+.concert-poster-placeholder {
+    width: 65px;
+    height: 85px;
+
+    border-radius: 5px;
+}
+
+.concert-table-poster {
+    display: block;
+    object-fit: cover;
+}
+
+.concert-poster-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #242424;
+    color: #d90429;
+
+    font-size: 22px;
+}
+
+.concert-table-title {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 7px;
+}
+
+.concert-table-muted {
+    color: #999999;
+    font-size: 11px;
+
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.concert-table-muted i {
+    color: #ef233c;
+    margin-right: 4px;
+}
+
+
+/* ========================================
+   STATUS LABELS
+======================================== */
+
+.concert-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 10px;
+
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.concert-badge.badge-free,
+.concert-badge.badge-scheduled {
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+}
+
+.concert-badge.badge-paid {
+    background: rgba(59, 130, 246, 0.12);
+    color: #93c5fd;
+}
+
+.concert-badge.badge-invite {
+    background: rgba(168, 85, 247, 0.12);
+    color: #c4b5fd;
+}
+
+.concert-badge.badge-postponed {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+}
+
+.concert-badge.badge-cancelled {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+}
+
+.concert-badge.badge-completed,
+.concert-badge.badge-past {
+    background: #303030;
+    color: #bbbbbb;
+}
+
+
+/* ========================================
+   PUBLISH TOGGLE
+======================================== */
+
+.concert-toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 40px;
+    height: 22px;
+
+    padding: 3px;
+
+    background: #444444;
+
+    border: none;
+    border-radius: 20px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.concert-toggle span {
+    display: block;
+
+    width: 16px;
+    height: 16px;
+
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    transition: transform 0.2s ease;
+}
+
+.concert-toggle.toggle-active {
+    background: #16a34a;
+}
+
+.concert-toggle.toggle-active span {
+    transform: translateX(18px);
+}
+
+
+/* ========================================
+   FEATURED BUTTON
+======================================== */
+
+.concert-feature-button {
+    padding: 8px;
+
+    background: transparent;
+    color: #777777;
+
+    border: none;
+
+    font-size: 19px;
+
+    cursor: pointer;
+}
+
+.concert-feature-button.is-featured,
+.concert-feature-button:hover {
+    color: #fbbf24;
+}
+
+
+/* ========================================
+   TABLE ACTIONS
+======================================== */
+
+.concert-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.concert-action-edit,
+.concert-action-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 5px;
+
+    font-size: 13px;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+.concert-action-edit {
+    background: rgba(59, 130, 246, 0.13);
+    color: #60a5fa;
+}
+
+.concert-action-delete {
+    background: rgba(217, 4, 41, 0.13);
+    color: #ef233c;
+}
+
+.concert-action-edit:hover {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.concert-action-delete:hover {
+    background: #d90429;
+    color: #ffffff;
+}
+
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.concert-table .concert-empty-table {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.concert-empty-table > i {
+    color: #d90429;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.concert-empty-table h3 {
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.concert-empty-table p {
+    color: #999999;
+    font-size: 12px;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.concert-admin-page button:focus-visible,
+.concert-admin-page a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .concert-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .concert-page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .concert-page-heading h1 {
+        font-size: 25px;
+    }
+
+    .concert-panel {
+        padding: 18px;
+    }
+
+    .concert-form-grid,
+    .concert-options {
+        grid-template-columns: 1fr;
+    }
+
+    .concert-upload-area {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .concert-poster-preview {
+        flex-basis: auto;
+    }
+
+    .concert-filter-form select {
+        flex: 1;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .concert-stat-grid {
+        gap: 12px;
+    }
+
+    .concert-stat-card {
+        padding: 16px;
+    }
+
+    .concert-stat-card > strong {
+        font-size: 27px;
+    }
+
+    .concert-stat-card > span {
+        font-size: 10px;
+    }
+
+    .concert-panel-heading {
+        flex-wrap: wrap;
+    }
+
+    .concert-form-actions {
+        flex-wrap: wrap;
+    }
+
+    .concert-form-actions .concert-btn {
+        flex: 1;
+    }
+
+}
+
+
+.concert-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

@@ -1,0 +1,27 @@
+Options -Indexes -ExecCGI
+
+<FilesMatch "(?i)\.(php[0-9]*|phtml|pht|phar|cgi|pl|py|shtml)(\.|$)">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_mime.c>
+
+    AddType audio/mpeg .mp3
+
+    AddType image/jpeg .jpg .jpeg
+
+    AddType image/png .png
+
+    AddType image/webp .webp
+
+</IfModule>
+
+<IfModule mod_headers.c>
+
+    Header set X-Content-Type-Options "nosniff"
+
+</IfModule>
